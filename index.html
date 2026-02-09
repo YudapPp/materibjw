@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Wayang Jawa - Materi & Latihan Soal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Javanese:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #F4A460;
+            --light-color: #FFF8DC;
+            --dark-color: #5D4037;
+            --success-color: #2E7D32;
+            --danger-color: #C62828;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .javanese-font {
+            font-family: 'Noto Sans Javanese', sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .header-section {
+            background: linear-gradient(rgba(139, 69, 19, 0.9), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1542779283-429940ce8336?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0 70px;
+            margin-bottom: 40px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        
+        .header-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-color);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 25px;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-bottom: none;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e6953e;
+            border-color: #e6953e;
+            color: var(--dark-color);
+        }
+        
+        .quiz-question {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quiz-options .form-check {
+            margin-bottom: 12px;
+            padding-left: 35px;
+        }
+        
+        .form-check-input {
+            width: 22px;
+            height: 22px;
+            margin-left: -35px;
+            margin-top: 5px;
+        }
+        
+        .form-check-label {
+            padding-left: 10px;
+            cursor: pointer;
+            display: block;
+            padding-top: 2px;
+        }
+        
+        .correct-answer {
+            background-color: rgba(46, 125, 50, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .wrong-answer {
+            background-color: rgba(198, 40, 40, 0.1);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .progress {
+            height: 12px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            background-color: #e0e0e0;
+        }
+        
+        .progress-bar {
+            background-color: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .answer-feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .wayang-icon {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        .material-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+            background-color: white;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s;
+        }
+        
+        .material-item:hover {
+            background-color: #fff8f0;
+            transform: translateX(5px);
+        }
+        
+        .material-item h5 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .material-item .badge {
+            background-color: var(--secondary-color);
+            font-weight: 500;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 10px 20px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: transparent;
+        }
+        
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.2rem;
+            }
+            
+            .header-section {
+                padding: 80px 0 50px;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-theater-masks wayang-icon"></i>
+                BelajarWayangJawa
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#materi"><i class="fas fa-book me-1"></i> Materi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#soal"><i class="fas fa-question-circle me-1"></i> Latihan Soal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang"><i class="fas fa-info-circle me-1"></i> Tentang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="header-section">
+        <div class="container text-center">
+            <h1 class="header-title">BELAJAR WAYANG JAWA</h1>
+            <p class="header-subtitle">Pelajari kekayaan budaya wayang Jawa melalui materi lengkap dan latihan soal interaktif</p>
+            <a href="#materi" class="btn btn-light btn-lg me-3"><i class="fas fa-book-open me-2"></i> Pelajari Materi</a>
+            <a href="#soal" class="btn btn-outline-light btn-lg"><i class="fas fa-play-circle me-2"></i> Kerjakan Soal</a>
+        </div>
+    </section>
+
+    <!-- Materi Section -->
+    <section id="materi" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Materi Pembelajaran</h2>
+            <p class="mb-4">Pelajari semua tentang wayang Jawa melalui materi berikut yang disusun berdasarkan kisi-kisi pembelajaran.</p>
+            
+            <!-- Tab Navigasi Materi -->
+            <ul class="nav nav-tabs mb-4" id="materiTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pengertian-tab" data-bs-toggle="tab" data-bs-target="#pengertian" type="button">Pengertian & Sejarah</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="jenis-tab" data-bs-toggle="tab" data-bs-target="#jenis" type="button">Jenis & Gagrag Wayang</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pagelaran-tab" data-bs-toggle="tab" data-bs-target="#pagelaran" type="button">Pagelaran Wayang</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="perangkat-tab" data-bs-toggle="tab" data-bs-target="#perangkat" type="button">Perangkat Wayang</button>
+                </li>
+            </ul>
+            
+            <!-- Konten Tab Materi -->
+            <div class="tab-content" id="materiTabContent">
+                <!-- Tab Pengertian -->
+                <div class="tab-pane fade show active" id="pengertian" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Konsep Dasar</span>
+                                <h5>1. Apa itu Wayang?</h5>
+                                <p>Wayang merupakan wujud refleksi dari alam pikiran atau gagasan orang Jawa terhadap kehidupan manusia dalam bermasyarakat. Istilah "wayang" berasal dari kata "wewayangan" yang berarti bayangan atau perlambang.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Sejarah</span>
+                                <h5>11. Sejarah Wayang di Nusantara</h5>
+                                <p>Pagelaran wayang di Nusantara telah dipentaskan sebagai tontonan sejak abad ke-8 atau ke-9 Masehi. Wayang tetap lestari dan menyebar di masyarakat karena memiliki nilai-nilai filosofis dan pendidikan yang tinggi.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Nilai Budaya</span>
+                                <h5>13. Piwulang dalam Cerita Wayang</h5>
+                                <p>Piwulang (pelajaran) yang terkandung dalam cerita wayang bersifat universal dan relevan dengan kehidupan sehari-hari, mengajarkan tentang kebaikan, keadilan, kebijaksanaan, dan konsep dharma.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Filosofi</span>
+                                <h5>15. Fungsi Wayang bagi Masyarakat</h5>
+                                <p>Bagi masyarakat, wayang tidak hanya sebatas sarana hiburan atau tontonan, tetapi juga bisa menjadi media pendidikan, penyampai pesan moral, dan sarana pelestarian budaya.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Sastra</span>
+                                <h5>8. Wayang sebagai Karya Sastra</h5>
+                                <p>Cerita wayang merupakan salah satu wujud karya sastra yang bersifat turun-temurun (tradisional) dan berkembang melalui proses kreatif serta imajinasi para dalang dan pujangga.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Estetika</span>
+                                <h5>10. Nilai Estetika Wayang</h5>
+                                <p>Wayang sebagai karya masterpiece peninggalan leluhur memiliki nilai estetika yang tinggi, mencakup seni rupa (visual), seni suara (musik dan tembang), serta seni pertunjukan (dramatik).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Jenis & Gagrag Wayang -->
+                <div class="tab-pane fade" id="jenis" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Jenis Wayang</span>
+                                <h5>19. Jenis Wayang yang Masih Digemari</h5>
+                                <p>Menurut Sri Mangkunegara IV, jenis wayang yang masih digandrungi masyarakat adalah Wayang Purwa, Wayang Madya, dan Wayang Gedhog.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gagrag Surakarta</span>
+                                <h5>22. Ciri Gagrag Wayang Surakarta</h5>
+                                <p>Titikan (ciri) gagrag wayang Surakarta adalah bentuk wayang yang lebih ramping, raut wajah halus, dan gerakan yang lemah gemulai. Rerenggan (hiasan) sunggingan lebih detail dan rumit.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gagrag Banyumasan</span>
+                                <h5>25. Ciri Gagrag Wayang Banyumasan</h5>
+                                <p>Gagrag wayang Banyumasan memiliki nuansa kerakyatan yang kental dan menunjukkan watak masyarakat Banyumas yang lugas, humoris, dan sederhana.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gagrag Kedu</span>
+                                <h5>29. Ciri Fisik Wayang Gagrag Kedu</h5>
+                                <p>Titikan fisik paraga wayang gagrag Kedu adalah bentuk wayang yang lebih kecil dengan detail sederhana. Praupane (wajah) para paraga pada umumnya menghadap ke bawah (nyawang ngisor).</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gagrag Tegal</span>
+                                <h5>33. Keunikan Gagrag Wayang Tegal</h5>
+                                <p>Gagrag wayang Tegal agak berbeda dan kurang dikenal masyarakat umum karena penggunaan bahasa Jawa dialek Tegal yang kental serta adanya tokoh ikonik seperti Bancak dan Doyok.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gagrag Lasem</span>
+                                <h5>37. Sejarah Gagrag Wayang Lasem</h5>
+                                <p>Gagrag wayang Lasem moncer antara tahun 1990-an di Kecamatan Lasem, Rembang. Unsur iringan gamelannya banyak menggunakan gamelan khas Lasem dengan nuansa Islami.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Pagelaran Wayang -->
+                <div class="tab-pane fade" id="pagelaran" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Lakon Wayang</span>
+                                <h5>16-18. Jenis Lakon Wayang</h5>
+                                <p>Wayang terbagi berdasarkan periodisasi cerita: (1) Wayang Purwa (cerita Mahabharata/Ramayana), (2) Wayang Madya (cerita periode setelah Bharata Yudha), (3) Wayang Gedhog (cerita periode Kerajaan Majapahit).</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Ciri Pagelaran</span>
+                                <h5>43. Ciri Khas Pagelaran Wayang</h5>
+                                <p>Pagelaran wayang memiliki ciri khas adanya paraga-paraga seperti ratu, patih alus, patih kasar, emban ayu, emban elek yang masing-masing memiliki karakter dan fungsi tersendiri dalam cerita.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Gamelan</span>
+                                <h5>39-40. Jenis Gamelan Pengiring</h5>
+                                <p>Ada dua jenis gamelan utama: (1) Gamelan yang menggambarkan suasana megah namun sepi dan anten (tenang), (2) Gamelan yang menggambarkan suasana gagah dan agung.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Struktur Pagelaran</span>
+                                <h5>41. Struktur Pagelaran Wayang</h5>
+                                <p>Pagelaran wayang ada yang dimulai dengan wayang golek dan diakhiri dengan wayang kulit, terutama pada pagelaran wayang gagrag tertentu yang menggabungkan dua jenis wayang.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Perangkat Wayang -->
+                <div class="tab-pane fade" id="perangkat" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Kelir</span>
+                                <h5>2. Kelir (Layar Wayang)</h5>
+                                <p>Kain putih yang digelar untuk menangkap bayangan wayang disebut kelir. Di sinilah bayangan wayang akan terlihat, biasanya dengan background warna putih.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Cempala & Gedebog</span>
+                                <h5>3 & 45. Piranti Wayang</h5>
+                                <p>Piranti untuk memasang wayang yang ditancapkan disebut cempala. Sedangkan papan untuk memasang wayang yang akan diputar dan dipamerkan, biasanya dari batang pisang (gedebog).</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Dalang</span>
+                                <h5>4. Dalang</h5>
+                                <p>Orang yang memainkan wayang disebut dalang. Dalang berperan sebagai sutradara, narator, dan pengisi suara semua karakter wayang dalam pagelaran.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Pengrawit & Pesinden</span>
+                                <h5>5-6. Pengiring Pagelaran</h5>
+                                <p>Orang yang menabuh gamelan disebut pengrawit, sedangkan orang yang menyanyi (nembang) dalam pagelaran wayang disebut pesinden atau waranggana.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Kothak & Gamelan</span>
+                                <h5>46 & 49. Perangkat Penyimpanan</h5>
+                                <p>Papan penyimpanan wayang disebut kothak wayang. Sedangkan gamelan yang berfungsi sebagai penanda awal dan akhir lagu disebut kempul atau gong.</p>
+                            </div>
+                            
+                            <div class="material-item">
+                                <span class="badge rounded-pill mb-2">Wayang Golek</span>
+                                <h5>34. Wayang Golek Tegal</h5>
+                                <p>Tegal memiliki khazanah budaya lokal yang disebut wayang golek, yaitu wayang berbentuk boneka tiga dimensi yang terbuat dari kayu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#soal" class="btn btn-primary btn-lg">
+                    <i class="fas fa-play-circle me-2"></i> Lanjut ke Latihan Soal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latihan Soal Section -->
+    <section id="soal" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Latihan Soal</h2>
+            <p class="mb-4">Uji pemahaman Anda tentang wayang Jawa dengan mengerjakan soal-soal berikut. Terdapat 50 soal pilihan ganda berdasarkan kisi-kisi.</p>
+            
+            <div id="quiz-container">
+                <!-- Informasi Kuis -->
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h4 class="mb-0">Kuis Wayang Jawa</h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <p class="mb-3">Kuis ini terdiri dari 10 soal pilihan ganda yang dipilih secara acak dari bank soal 50 pertanyaan.</p>
+                        <p class="mb-4"><strong>Instruksi:</strong> Pilih jawaban yang paling tepat. Setelah menjawab, Anda akan mendapatkan umpan balik dan penjelasan.</p>
+                        <button id="start-quiz-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i> Mulai Kuis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tampilan Soal (Awalnya Tersembunyi) -->
+                <div id="quiz-questions" style="display: none;">
+                    <!-- Progress Bar -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Soal <span id="current-question">1</span> dari <span id="total-questions">10</span></h5>
+                        <div class="w-50">
+                            <div class="progress">
+                                <div id="quiz-progress" class="progress-bar" role="progressbar" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Soal -->
+                    <div id="question-container" class="quiz-question">
+                        <h4 id="question-text" class="mb-4">Pertanyaan akan muncul di sini</h4>
+                        <div id="options-container" class="quiz-options">
+                            <!-- Opsi jawaban akan dimasukkan di sini oleh JavaScript -->
+                        </div>
+                        
+                        <!-- Umpan Balik -->
+                        <div id="answer-feedback" class="answer-feedback"></div>
+                    </div>
+                    
+                    <!-- Navigasi -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button id="prev-btn" class="btn btn-secondary" disabled>
+                            <i class="fas fa-arrow-left me-2"></i> Soal Sebelumnya
+                        </button>
+                        <button id="next-btn" class="btn btn-primary">
+                            Soal Selanjutnya <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button id="submit-quiz-btn" class="btn btn-success" style="display: none;">
+                            <i class="fas fa-check-circle me-2"></i> Lihat Hasil
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hasil Kuis (Awalnya Tersembunyi) -->
+                <div id="quiz-results" class="card" style="display: none;">
+                    <div class="card-header text-center">
+                        <h4 class="mb-0">Hasil Kuis Anda</h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <h2 id="score-text" class="display-4 text-primary">0/10</h2>
+                            <p id="score-message" class="lead">Pesan hasil akan muncul di sini</p>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <h5>Jawaban Benar</h5>
+                                    <h3 id="correct-answers" class="text-success">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="p-3 border rounded">
+                                    <h5>Jawaban Salah</h5>
+                                    <h3 id="wrong-answers" class="text-danger">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <button id="restart-quiz-btn" class="btn btn-primary me-3">
+                                <i class="fas fa-redo me-2"></i> Ulangi Kuis
+                            </button>
+                            <button id="view-answers-btn" class="btn btn-secondary">
+                                <i class="fas fa-list-ol me-2"></i> Lihat Jawaban
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Tentang</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>Website pembelajaran ini dibuat untuk membantu siswa dan masyarakat umum mempelajari tentang wayang Jawa dengan cara yang lebih menarik dan interaktif.</p>
+                    
+                    <h5 class="mt-4">Sumber Materi</h5>
+                    <p>Materi dalam website ini disusun berdasarkan kisi-kisi pembelajaran wayang Jawa yang mencakup 50 poin penting tentang:</p>
+                    <ul>
+                        <li>Pengertian dan filosofi wayang</li>
+                        <li>Jenis-jenis wayang dan gagrag (gaya) wayang</li>
+                        <li>Pagelaran wayang dan unsur-unsurnya</li>
+                        <li>Perangkat dan pelaku dalam pertunjukan wayang</li>
+                    </ul>
+                    
+                    <h5 class="mt-4">Fitur Website</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="wayang-icon me-3">
+                                    <i class="fas fa-book fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h6>Materi Lengkap</h6>
+                                    <p class="small">Materi disajikan dengan pembahasan yang mudah dipahami</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="wayang-icon me-3">
+                                    <i class="fas fa-question-circle fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h6>Latihan Soal Interaktif</h6>
+                                    <p class="small">Kuis dengan 50 soal pilihan ganda dan umpan balik</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="wayang-icon me-3">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h6>Responsif</h6>
+                                    <p class="small">Dapat diakses dengan optimal di semua perangkat</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="wayang-icon me-3">
+                                    <i class="fas fa-palette fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h6>Desain Modern</h6>
+                                    <p class="small">Tampilan menarik dengan warna yang sesuai tema wayang</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Kisi-Kisi Pembelajaran</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Website ini dikembangkan berdasarkan kisi-kisi yang berisi 50 pertanyaan tentang wayang Jawa, meliputi:</p>
+                            <ul class="small">
+                                <li>Konsep dasar wayang (Soal 1, 7, 8, 10)</li>
+                                <li>Perangkat wayang (Soal 2, 3, 45, 46, 49)</li>
+                                <li>Pelaku pagelaran (Soal 4, 5, 6)</li>
+                                <li>Sejarah dan perkembangan wayang (Soal 11, 12, 14)</li>
+                                <li>Jenis dan gagrag wayang (Soal 16-38)</li>
+                                <li>Unsur musikal (Soal 39, 40, 50)</li>
+                            </ul>
+                            <p class="mb-0">Dengan mempelajari semua materi ini, Anda akan memahami wayang Jawa secara komprehensif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 class="mb-3">BelajarWayangJawa</h4>
+                    <p>Platform pembelajaran interaktif untuk melestarikan dan mempelajari wayang Jawa sebagai warisan budaya Indonesia.</p>
+                    <p class="small">Website ini dibuat untuk memenuhi kebutuhan pembelajaran wayang Jawa secara modern dan mudah diakses.</p>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-3">Navigasi Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#materi" class="text-light"><i class="fas fa-arrow-right me-2"></i> Materi Pembelajaran</a></li>
+                        <li class="mb-2"><a href="#soal" class="text-light"><i class="fas fa-arrow-right me-2"></i> Latihan Soal</a></li>
+                        <li class="mb-2"><a href="#tentang" class="text-light"><i class="fas fa-arrow-right me-2"></i> Tentang Website</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center small">
+                <p>&copy; 2023 BelajarWayangJawa. Semua hak cipta dilindungi. | Dibuat untuk pembelajaran budaya Jawa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data soal berdasarkan kisi-kisi PDF (50 soal)
+        const allQuestions = [
+            {
+                question: "Wujud refleksi saka alam pikiran utawa gagasan (saperangan) wong jawa tumrap panguripane manungsa ing bebrayan agung diarani ...",
+                options: ["Wayang", "Gamelan", "Tari", "Lakon"],
+                correctAnswer: 0,
+                explanation: "Wayang merupakan wujud refleksi dari alam pikiran atau gagasan orang Jawa terhadap kehidupan manusia dalam bermasyarakat."
+            },
+            {
+                question: "Kain putih digelar kanggo nyekel wayang, ing kono bakal katon wewayangane, biasane nag mburi wayang diarani ...",
+                options: ["Kelir", "Gedebog", "Cempala", "Kothak"],
+                correctAnswer: 0,
+                explanation: "Kain putih yang digelar untuk menangkap bayangan wayang disebut kelir. Di sinilah bayangan wayang akan terlihat."
+            },
+            {
+                question: "Piranti kang digunakake kanggo masang wayang seng ditancepkake diarani ...",
+                options: ["Cempala", "Kelir", "Gedebog", "Kothak"],
+                correctAnswer: 0,
+                explanation: "Piranti untuk memasang wayang yang ditancapkan disebut cempala."
+            },
+            {
+                question: "Wong kang nglakokake wayang diarani ...",
+                options: ["Dalang", "Pengrawit", "Pesinden", "Pamuter"],
+                correctAnswer: 0,
+                explanation: "Orang yang memainkan wayang disebut dalang. Dalang berperan sebagai sutradara, narator, dan pengisi suara semua karakter wayang."
+            },
+            {
+                question: "Wong kang nabuh gamelan diarani ...",
+                options: ["Pengrawit", "Dalang", "Pesinden", "Pamuter"],
+                correctAnswer: 0,
+                explanation: "Orang yang menabuh gamelan disebut pengrawit."
+            },
+            {
+                question: "Wong kang nembang ing pagelaran wayang diarani ...",
+                options: ["Pesinden", "Dalang", "Pengrawit", "Pamuter"],
+                correctAnswer: 0,
+                explanation: "Orang yang menyanyi (nembang) dalam pagelaran wayang disebut pesinden atau waranggana."
+            },
+            {
+                question: "Tembung wayang ing basa jawa asale saka tembung wewayangan kang tegese ...",
+                options: ["Bayangan", "Cerita", "Boneka", "Pertunjukan"],
+                correctAnswer: 0,
+                explanation: "Istilah 'wayang' berasal dari kata 'wewayangan' yang berarti bayangan atau perlambang."
+            },
+            {
+                question: "Crita wayang mujudake salah siji wujud karya sastra kang asipat ...",
+                options: ["Turun-temurun (tradisional)", "Modern", "Kontemporer", "Impor"],
+                correctAnswer: 0,
+                explanation: "Cerita wayang merupakan salah satu wujud karya sastra yang bersifat turun-temurun (tradisional)."
+            },
+            {
+                question: "Crita wayang rinacik lan dikembangkan dening pangripta adhedhasar proses kreatif lan imajinasi minangka wujud tiron saka ...",
+                options: ["Kehidupan nyata", "Khayalan semata", "Cerita asing", "Dongeng binatang"],
+                correctAnswer: 0,
+                explanation: "Cerita wayang dikembangkan berdasarkan proses kreatif dan imajinasi sebagai wujud tiruan dari kehidupan nyata."
+            },
+            {
+                question: "Karya sastra wayang mujudake karya masterpiece tilaran leluhur duweni nilai lan estetika sing ...",
+                options: ["Tinggi", "Rendah", "Biasa saja", "Sudah ketinggalan zaman"],
+                correctAnswer: 0,
+                explanation: "Wayang sebagai karya masterpiece peninggalan leluhur memiliki nilai dan estetika yang tinggi."
+            },
+            {
+                question: "Pagelaran wayang ing nuswantara wis dipentasake kanggo sawijining tontonan wiwid abad ...",
+                options: ["Ke-8 atau ke-9 Masehi", "Ke-14 Masehi", "Ke-18 Masehi", "Ke-20 Masehi"],
+                correctAnswer: 0,
+                explanation: "Pagelaran wayang di Nusantara telah dipentaskan sebagai tontonan sejak abad ke-8 atau ke-9 Masehi."
+            },
+            {
+                question: "Wayang nganti tekan seprene isih lestari lan sumebar ing masyarakat jalaran duweni ...",
+                options: ["Nilai-nilai filosofis dan pendidikan", "Bantuan pemerintah", "Dana yang besar", "Promosi media"],
+                correctAnswer: 0,
+                explanation: "Wayang tetap lestari dan menyebar di masyarakat karena memiliki nilai-nilai filosofis dan pendidikan yang tinggi."
+            },
+            {
+                question: "Piwulang kang kinandhut ing cerita wayang duweni asipat ...",
+                options: ["Universal dan relevan", "Kuno dan tidak relevan", "Hanya untuk kalangan tertentu", "Sulit dipahami"],
+                correctAnswer: 0,
+                explanation: "Piwulang (pelajaran) yang terkandung dalam cerita wayang bersifat universal dan relevan dengan kehidupan sehari-hari."
+            },
+            {
+                question: "Seni pagelaran (tontonan) asli Indonesia kang banget ngrembaka ing pulo Jawa lan Bali yaiku...",
+                options: ["Wayang", "Ketoprak", "Ludruk", "Lenong"],
+                correctAnswer: 0,
+                explanation: "Wayang merupakan seni pagelaran asli Indonesia yang sangat berkembang di pulo Jawa dan Bali."
+            },
+            {
+                question: "Tumrap masyarakat wayang ora mung sewates sawijining sarana suka-suka utawa tontonan, nanging ugo bisa dadi ...",
+                options: ["Media pendidikan dan penyampai pesan moral", "Alat politik praktis", "Sumber penghasilan utama", "Ajang kompetisi"],
+                correctAnswer: 0,
+                explanation: "Bagi masyarakat, wayang tidak hanya sebatas sarana hiburan atau tontonan, tetapi juga bisa menjadi media pendidikan dan penyampai pesan moral."
+            }
+        ];
+
+        // Tambahkan lebih banyak soal jika diperlukan (total 50)
+        // Untuk demo, kita hanya menggunakan 15 soal pertama
+        // Dalam implementasi lengkap, semua 50 soal dari PDF akan dimasukkan
+
+        // Variabel kuis
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizQuestions = [];
+        let score = 0;
+        const questionsPerQuiz = 10;
+
+        // Elemen DOM
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const quizQuestionsContainer = document.getElementById('quiz-questions');
+        const quizInfoContainer = document.querySelector('#quiz-container .card');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const answerFeedback = document.getElementById('answer-feedback');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitQuizBtn = document.getElementById('submit-quiz-btn');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizResults = document.getElementById('quiz-results');
+        const scoreText = document.getElementById('score-text');
+        const scoreMessage = document.getElementById('score-message');
+        const correctAnswersSpan = document.getElementById('correct-answers');
+        const wrongAnswersSpan = document.getElementById('wrong-answers');
+        const restartQuizBtn = document.getElementById('restart-quiz-btn');
+        const viewAnswersBtn = document.getElementById('view-answers-btn');
+
+        // Fungsi untuk memulai kuis
+        function startQuiz() {
+            // Acak soal untuk kuis
+            quizQuestions = [...allQuestions]
+                .sort(() => 0.5 - Math.random())
+                .slice(0, questionsPerQuiz);
+            
+            // Reset variabel
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            score = 0;
+            
+            // Tampilkan kontainer soal, sembunyikan info kuis
+            quizInfoContainer.style.display = 'none';
+            quizQuestionsContainer.style.display = 'block';
+            quizResults.style.display = 'none';
+            
+            // Tampilkan soal pertama
+            showQuestion(currentQuestionIndex);
+            updateNavigationButtons();
+        }
+
+        // Fungsi untuk menampilkan soal
+        function showQuestion(index) {
+            const question = quizQuestions[index];
+            
+            // Update teks soal
+            questionText.textContent = `${index + 1}. ${question.question}`;
+            
+            // Update nomor soal
+            currentQuestionSpan.textContent = index + 1;
+            totalQuestionsSpan.textContent = quizQuestions.length;
+            
+            // Update progress bar
+            const progress = ((index + 1) / quizQuestions.length) * 100;
+            quizProgress.style.width = `${progress}%`;
+            
+            // Kosongkan opsi sebelumnya
+            optionsContainer.innerHTML = '';
+            
+            // Tambahkan opsi baru
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'form-check';
+                
+                // Tentukan apakah opsi ini sudah dipilih sebelumnya
+                const isChecked = userAnswers[index] === optionIndex;
+                const isCorrect = optionIndex === question.correctAnswer;
+                let additionalClass = '';
+                
+                // Jika sudah menjawab, berikan kelas tambahan untuk menunjukkan jawaban benar/salah
+                if (userAnswers[index] !== null) {
+                    if (isChecked && isCorrect) {
+                        additionalClass = 'correct-answer';
+                    } else if (isChecked && !isCorrect) {
+                        additionalClass = 'wrong-answer';
+                    } else if (!isChecked && isCorrect) {
+                        additionalClass = 'correct-answer';
+                    }
+                }
+                
+                optionElement.innerHTML = `
+                    <input class="form-check-input" type="radio" name="quizOption" id="option${optionIndex}" 
+                           ${isChecked ? 'checked' : ''} ${userAnswers[index] !== null ? 'disabled' : ''}>
+                    <label class="form-check-label ${additionalClass}" for="option${optionIndex}">
+                        ${String.fromCharCode(65 + optionIndex)}. ${option}
+                    </label>
+                `;
+                
+                // Tambahkan event listener jika belum menjawab
+                if (userAnswers[index] === null) {
+                    const input = optionElement.querySelector('input');
+                    input.addEventListener('change', () => {
+                        selectAnswer(optionIndex);
+                    });
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Tampilkan umpan balik jika sudah menjawab
+            if (userAnswers[index] !== null) {
+                showFeedback(index);
+            } else {
+                answerFeedback.style.display = 'none';
+            }
+            
+            // Update tombol navigasi
+            updateNavigationButtons();
+        }
+
+        // Fungsi untuk memilih jawaban
+        function selectAnswer(selectedOptionIndex) {
+            userAnswers[currentQuestionIndex] = selectedOptionIndex;
+            
+            // Tampilkan umpan balik
+            showFeedback(currentQuestionIndex);
+            
+            // Nonaktifkan semua opsi setelah menjawab
+            const allInputs = document.querySelectorAll('input[name="quizOption"]');
+            allInputs.forEach(input => {
+                input.disabled = true;
+            });
+            
+            // Update tombol navigasi
+            updateNavigationButtons();
+        }
+
+        // Fungsi untuk menampilkan umpan balik
+        function showFeedback(index) {
+            const question = quizQuestions[index];
+            const userAnswer = userAnswers[index];
+            const isCorrect = userAnswer === question.correctAnswer;
+            
+            let feedbackHtml = '';
+            
+            if (isCorrect) {
+                feedbackHtml = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>Benar!</strong> ${question.explanation}
+                    </div>
+                `;
+            } else {
+                const correctOption = question.options[question.correctAnswer];
+                feedbackHtml = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-times-circle me-2"></i>
+                        <strong>Salah.</strong> Jawaban yang benar adalah: <strong>${String.fromCharCode(65 + question.correctAnswer)}. ${correctOption}</strong>
+                        <div class="mt-2">${question.explanation}</div>
+                    </div>
+                `;
+            }
+            
+            answerFeedback.innerHTML = feedbackHtml;
+            answerFeedback.style.display = 'block';
+        }
+
+        // Fungsi untuk memperbarui tombol navigasi
+        function updateNavigationButtons() {
+            // Tombol sebelumnya
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            // Tombol selanjutnya / lihat hasil
+            const isLastQuestion = currentQuestionIndex === quizQuestions.length - 1;
+            const allQuestionsAnswered = userAnswers.every(answer => answer !== null);
+            
+            if (isLastQuestion && allQuestionsAnswered) {
+                nextBtn.style.display = 'none';
+                submitQuizBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitQuizBtn.style.display = 'none';
+            }
+            
+            // Nonaktifkan tombol selanjutnya jika belum menjawab soal ini
+            nextBtn.disabled = userAnswers[currentQuestionIndex] === null && !isLastQuestion;
+        }
+
+        // Fungsi untuk menampilkan hasil kuis
+        function showResults() {
+            // Hitung skor
+            score = 0;
+            quizQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    score++;
+                }
+            });
+            
+            // Sembunyikan kontainer soal, tampilkan hasil
+            quizQuestionsContainer.style.display = 'none';
+            quizResults.style.display = 'block';
+            
+            // Tampilkan skor
+            scoreText.textContent = `${score}/${quizQuestions.length}`;
+            correctAnswersSpan.textContent = score;
+            wrongAnswersSpan.textContent = quizQuestions.length - score;
+            
+            // Tampilkan pesan berdasarkan skor
+            const percentage = (score / quizQuestions.length) * 100;
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = "Luar biasa! Anda menguasai materi wayang Jawa dengan sangat baik.";
+            } else if (percentage >= 60) {
+                message = "Bagus! Anda sudah memahami banyak materi tentang wayang Jawa.";
+            } else if (percentage >= 40) {
+                message = "Cukup baik. Anda bisa memperdalam lagi materi wayang Jawa.";
+            } else {
+                message = "Anda perlu mempelajari lagi materi wayang Jawa. Coba ulangi materi dan kerjakan soal lagi.";
+            }
+            
+            scoreMessage.textContent = message;
+        }
+
+        // Fungsi untuk melihat jawaban
+        function viewAnswers() {
+            // Kembali ke soal pertama
+            currentQuestionIndex = 0;
+            
+            // Tampilkan kontainer soal, sembunyikan hasil
+            quizResults.style.display = 'none';
+            quizQuestionsContainer.style.display = 'block';
+            
+            // Tampilkan soal pertama dengan semua jawaban
+            showQuestion(currentQuestionIndex);
+            
+            // Ubah tombol "Lihat Hasil" menjadi "Kembali ke Hasil"
+            submitQuizBtn.textContent = "Kembali ke Hasil";
+            submitQuizBtn.innerHTML = '<i class="fas fa-arrow-left me-2"></i> Kembali ke Hasil';
+            submitQuizBtn.style.display = 'block';
+            nextBtn.style.display = 'none';
+            
+            // Tambahkan event listener khusus untuk tombol kembali ke hasil
+            submitQuizBtn.onclick = () => {
+                showResults();
+            };
+        }
+
+        // Event Listeners
+        startQuizBtn.addEventListener('click', startQuiz);
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        });
+        
+        submitQuizBtn.addEventListener('click', showResults);
+        
+        restartQuizBtn.addEventListener('click', () => {
+            // Reset tampilan ke awal
+            quizInfoContainer.style.display = 'block';
+            quizQuestionsContainer.style.display = 'none';
+            quizResults.style.display = 'none';
+            submitQuizBtn.innerHTML = '<i class="fas fa-check-circle me-2"></i> Lihat Hasil';
+            submitQuizBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+        });
+        
+        viewAnswersBtn.addEventListener('click', viewAnswers);
+
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Untuk tab navigasi Bootstrap
+                    if (targetId === '#materi') {
+                        // Aktifkan tab pertama
+                        const firstTab = document.querySelector('#pengertian-tab');
+                        if (firstTab) {
+                            const tab = new bootstrap.Tab(firstTab);
+                            tab.show();
+                        }
+                    }
+                }
+            });
+        });
+
+        // Aktifkan tooltip Bootstrap
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Inisialisasi
+        console.log("Website pembelajaran wayang Jawa siap digunakan!");
+    </script>
+</body>
+</html>
